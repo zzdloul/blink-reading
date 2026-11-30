@@ -1,4 +1,4 @@
-import { shuffle } from './content.js?v=16';
+import { shuffle } from './content.js?v=17';
 import { readData, writeData } from './storage.js';
 
 export const DECISION_PRESETS = Object.freeze({
@@ -54,6 +54,7 @@ export function createDecisionStream(random = Math.random) {
 
 export function initDecision(storage) {
   const byId = name => document.getElementById('decision-' + name);
+  const panel = byId('panel');
   const stage = byId('stage');
   const phaseDot = byId('phase-dot');
   const phaseText = byId('phase-text');
@@ -214,7 +215,7 @@ export function initDecision(storage) {
   }
 
   function show() {
-    if (firstVisit && !document.hidden) {
+    if (firstVisit && !document.hidden && !panel.hidden) {
       firstVisit = false;
       start();
     }
@@ -287,6 +288,7 @@ export function initDecision(storage) {
   });
 
   document.addEventListener('keydown', event => {
+    if (panel.hidden) return;
     if (document.querySelector('dialog[open]') || event.ctrlKey || event.altKey || event.metaKey || event.repeat) return;
     if (event.key === 'Escape' && document.body.classList.contains('decision-focus')) {
       event.preventDefault();
@@ -319,5 +321,11 @@ export function initDecision(storage) {
 
   syncPresetButtons();
   render(false);
-  show();
+  return {
+    show,
+    suspend() {
+      pause(false);
+      if (document.body.classList.contains('decision-focus')) setFocus(false);
+    }
+  };
 }

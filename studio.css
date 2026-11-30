@@ -9,10 +9,15 @@
   background: var(--bg);
 }
 .app-shell { max-width: 1460px; padding: 16px clamp(18px, 5vw, 80px) 44px; }
-.site-header { border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+.site-header { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
 .brand { gap: 9px; }
 .brand-mark { color: #568474; }
 .brand span { color: #607669; font-family: Georgia, serif; font-style: italic; font-size: 25px; }
+.site-header .mode-nav { justify-self: center; gap: 4px; padding: 4px; background: #e9ece2; border: 1px solid #dce1d3; border-radius: 30px; }
+.mode-nav a { display: grid; place-items: center; min-height: 40px; white-space: nowrap; font-size: 15px; border-radius: 24px; padding-inline: clamp(12px, 1.6vw, 24px); }
+.mode-nav a[aria-current] { background: var(--green); color: white; }
+.site-header .utility-nav { gap: 20px; }
+.site-header .utility-nav button { font-size: 14px; color: var(--muted); font-weight: 500; }
 .intro { position: relative; isolation: isolate; margin: 22px 0; padding: 22px 0; overflow: hidden; }
 .intro h1 { font-family: "Songti SC", "Noto Serif CJK SC", SimSun, serif; font-weight: 650; font-size: clamp(30px, 3.4vw, 48px); line-height: 1.25; letter-spacing: .01em; }
 .intro p { margin-top: 9px; font-size: clamp(14px, 1.2vw, 17px); }
@@ -142,6 +147,40 @@ body.decision-focus .decision-stage,
 body.decision-focus .decision-controls,
 body.decision-focus #decision-note { width: min(100%, 760px); }
 body.decision-focus .decision-visual { height: clamp(168px, 32vh, 260px); }
+#reading-panel .intro { margin: 20px 0 18px; padding: 8px 0; }
+#reading-panel .intro h1 { font-size: clamp(26px, 3vw, 36px); }
+#reading-panel .intro p { font-size: 15px; }
+.workspace { grid-template-columns: minmax(0, 1fr) minmax(270px, 31%); gap: clamp(20px, 2.6vw, 40px); }
+.settings { padding: clamp(18px, 2vw, 28px); border: 1px solid var(--line); border-radius: 18px; background: #fcfcf7; }
+.settings h2 { font-size: 21px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.stage-frame { padding: 14px; background: #fcfcf8; border-color: var(--line); border-radius: 18px; box-shadow: 0 6px 22px #293f3309; }
+.stage-heading { gap: 12px; padding-inline: 4px; }
+.stage-heading h2 { font-size: 19px; }
+.status { font-size: 13px; }
+.status i { width: 8px; height: 8px; background: #679478; }
+.stage { background: #fefffc; border-color: #dce4d8; }
+.stimulus { color: #203d33; }
+.progress-row progress { height: 5px; }
+.transport .primary-button, .transport .secondary-button { min-height: 48px; font-size: 16px; padding: 10px 24px; }
+.setting-label, legend { font-size: 14px; }
+.setting-label output { font-size: 15px; color: var(--green); }
+.range-scale { font-size: 11px; color: #617068; }
+input[type=range]::-webkit-slider-runnable-track { height: 4px; background: linear-gradient(to right, #567e6c var(--percent), #dce3d8 var(--percent)); }
+input[type=range]::-webkit-slider-thumb { background: #fff; border: 2px solid #527563; width: 18px; height: 18px; margin-top: -7px; box-shadow: 0 1px 3px #223a2926; }
+input[type=range]::-moz-range-thumb { background: #fff; border: 2px solid #527563; }
+input[type=range]:disabled { opacity: .55; }
+.practice-tip { background: #e6ecdf; }
+@media (max-width: 820px) {
+  .site-header { grid-template-columns: auto 1fr; row-gap: 12px; }
+  .site-header .utility-nav { grid-row: 1; grid-column: 2; justify-self: end; gap: 12px; }
+  .site-header .mode-nav { grid-row: 2; grid-column: 1/-1; justify-self: stretch; }
+  .mode-nav a { flex: 1; }
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-height: 540px) {
+  body.focus-mode .trainer { overflow-y: auto; }
+  body.focus-mode .trainer .stage-frame { min-height: 180px; }
+}
 @media (max-width: 480px) {
   .app-shell { padding: 12px 14px 28px; }
   .brand span { font-size: 20px; }
