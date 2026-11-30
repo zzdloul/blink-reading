@@ -9,58 +9,17 @@
   background: var(--bg);
 }
 .app-shell { max-width: 1460px; padding: 16px clamp(18px, 5vw, 80px) 44px; }
-.site-header { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+.site-header { border-bottom: 1px solid var(--line); padding-bottom: 14px; }
 .brand { gap: 9px; }
 .brand-mark { color: #568474; }
 .brand span { color: #607669; font-family: Georgia, serif; font-style: italic; font-size: 25px; }
-.site-header .mode-nav { justify-self: center; gap: 4px; padding: 4px; background: #e9ece2; border: 1px solid #dce1d3; border-radius: 30px; }
-.mode-nav a { display: grid; place-items: center; min-height: 40px; white-space: nowrap; font-size: 15px; border-radius: 24px; padding-inline: clamp(12px, 1.6vw, 24px); }
-.mode-nav a[aria-current] { background: var(--green); color: white; }
-.site-header .utility-nav { gap: 20px; }
-.site-header .utility-nav button { font-size: 14px; color: var(--muted); font-weight: 500; }
 .intro { position: relative; isolation: isolate; margin: 22px 0; padding: 22px 0; overflow: hidden; }
 .intro h1 { font-family: "Songti SC", "Noto Serif CJK SC", SimSun, serif; font-weight: 650; font-size: clamp(30px, 3.4vw, 48px); line-height: 1.25; letter-spacing: .01em; }
 .intro p { margin-top: 9px; font-size: clamp(14px, 1.2vw, 17px); }
-#reading-panel .intro { padding: 25px clamp(18px, 2.6vw, 38px); border-radius: 16px; background: #eaece1; }
-#reading-panel .intro::before {
-  content: ''; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg, #eaece1 15%, #eaece1f0 42%, transparent 80%), url('./dawn-lake.webp') center 73% / cover;
-}
-.workspace { grid-template-columns: minmax(0, 1fr) minmax(270px, 31%); gap: clamp(20px, 2.6vw, 40px); }
-.settings { padding: clamp(18px, 2vw, 28px); border: 1px solid var(--line); border-radius: 18px; background: #fcfcf7; }
-.settings h2 { font-size: 21px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
-.stage-frame { padding: 14px; background: #fcfcf8; border-color: var(--line); border-radius: 18px; box-shadow: 0 6px 22px #293f3309; }
-.stage-heading { gap: 12px; padding-inline: 4px; }
-.stage-heading h2 { font-size: 19px; }
-.status { font-size: 13px; }
-.status i { width: 8px; height: 8px; background: #679478; }
-.stage { background: #fefffc; border-color: #dce4d8; }
-.stimulus { color: #203d33; }
-.progress-row progress { height: 5px; }
 .primary-button, .secondary-button { border-radius: 30px; }
-.transport .primary-button, .transport .secondary-button { min-height: 48px; font-size: 16px; padding: 10px 24px; }
 .secondary-button { background: #fafbf6; }
 .segmented button[aria-pressed=true] { background: #e0ecde; border-color: #8eae98; color: #244d40; }
-.setting-label, legend { font-size: 14px; }
-.setting-label output { font-size: 15px; color: var(--green); }
-.range-scale { font-size: 11px; color: #617068; }
-input[type=range]::-webkit-slider-runnable-track { height: 4px; background: linear-gradient(to right, #567e6c var(--percent), #dce3d8 var(--percent)); }
-input[type=range]::-webkit-slider-thumb { background: #fff; border: 2px solid #527563; width: 18px; height: 18px; margin-top: -7px; box-shadow: 0 1px 3px #223a2926; }
-input[type=range]::-moz-range-thumb { background: #fff; border: 2px solid #527563; }
-input[type=range]:disabled { opacity: .55; }
-.reminder-stage {
-  min-height: clamp(280px, 42vh, 460px); display: grid; place-items: center;
-  padding: clamp(24px, 5vw, 72px); border: 1px solid var(--line); border-radius: 18px;
-  background: linear-gradient(#f5f6ebe8, #f5f6ebc9 55%, #e6eddf7d), url('./dawn-lake.webp') center 72% / cover;
-}
-#reminder-line { max-width: 24em; text-align: center; text-wrap: balance; font: 600 clamp(24px, 3vw, 42px)/1.65 "Songti SC", SimSun, serif; }
-.reminder-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
-.reminder-controls button { min-height: 46px; font-size: 16px; padding: 10px 24px; }
-.reminder-controls label { display: flex; align-items: center; gap: 10px; font-size: 14px; }
-.reminder-controls label:first-of-type { margin-left: auto; }
-.reminder-controls select, .reminder-controls input { min-height: 44px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fcfcf7; color: var(--ink); font: inherit; }
-.reminder-controls input { width: 6em; }
-#decision-panel .intro { margin: 12px 0 14px; padding: 4px 0; }
+#decision-panel .intro { max-width: 720px; margin: 12px auto 14px; padding: 4px 0; }
 #decision-panel .intro h1 { font-size: clamp(25px, 2.5vw, 34px); }
 #decision-panel .intro p { margin-top: 4px; font-size: clamp(13px, 1.1vw, 15px); }
 .decision-workspace { max-width: 720px; margin-inline: auto; }
@@ -79,10 +38,6 @@ input[type=range]:disabled { opacity: .55; }
   gap: 10px; flex-wrap: wrap; color: var(--muted); font-size: 13px;
 }
 .decision-status { display: inline-flex; align-items: center; gap: 9px; font-weight: 500; }
-.decision-badge {
-  padding: 3px 10px; border-radius: 999px;
-  background: #e5eddf; color: var(--green); font-size: 12px; font-weight: 600;
-}
 #decision-phase-dot { width: 8px; height: 8px; border-radius: 50%; background: #679478; display: inline-block; }
 #decision-phase-dot.paused { background: #c3ac70; }
 .decision-meta-actions { display: inline-flex; align-items: center; gap: 10px; margin-left: auto; }
@@ -116,90 +71,18 @@ input[type=range]:disabled { opacity: .55; }
   margin-bottom: 14px;
 }
 .decision-visual {
-  height: clamp(128px, 21vh, 178px);
-  display: grid;
-  align-items: center;
-}
-.decision-figures,
-.decision-magnitude {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(12px, 2.5vw, 18px);
-  height: 100%;
-}
-.decision-figure,
-.decision-num-card,
-.decision-stroop,
-.decision-arrows {
+  height: clamp(126px, 24svh, 190px);
   display: grid;
   place-items: center;
-  min-width: 0;
-  height: 100%;
   background: #f1f4ed;
   border: 1px solid #dce3d7;
   border-radius: 14px;
-  transition: opacity 150ms ease-out, border-color 150ms ease-out, background-color 150ms ease-out;
 }
-.decision-figure::before {
-  content: '';
-  width: clamp(54px, 10vw, 84px);
-  aspect-ratio: 1;
-  background: var(--figure-color);
-}
-.decision-figure[data-color="0"] { --figure-color: #2468bd; }
-.decision-figure[data-color="1"] { --figure-color: #bd5308; }
-.decision-figure[data-color="2"] { --figure-color: #8c378e; }
-.decision-figure[data-shape="0"]::before { border-radius: 50%; }
-.decision-figure[data-shape="2"]::before { clip-path: polygon(50% 0, 100% 94%, 0 94%); }
 .decision-stroop-word {
-  font-size: clamp(64px, 10vw, 90px);
+  font-size: clamp(72px, 16vw, 104px);
   font-weight: 800;
   line-height: 1;
-  transition: color 150ms ease-out;
 }
-.decision-num-card {
-  font-weight: 750;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  color: var(--ink);
-}
-.decision-num-card[data-size="large"] { font-size: clamp(62px, 9.5vw, 92px); }
-.decision-num-card[data-size="small"] { font-size: clamp(24px, 3.2vw, 32px); }
-.decision-num-card[data-winner="true"] {
-  background: #e6f1e4;
-  border-color: #55856d;
-  color: #16382f;
-}
-.decision-num-card[data-winner="false"] { opacity: 0.38; }
-.decision-arrows {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(6px, 1.8vw, 14px);
-  padding-inline: clamp(10px, 3vw, 28px);
-}
-.decision-arrow {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  aspect-ratio: 1;
-  max-width: 78px;
-  border-radius: 12px;
-  color: var(--ink);
-  border: 1px solid transparent;
-  transition: opacity 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out, transform 150ms ease-out;
-}
-.decision-arrow svg { width: clamp(26px, 4.8vw, 44px); height: clamp(26px, 4.8vw, 44px); }
-.decision-arrow[data-dir="up"] svg { transform: rotate(90deg); }
-.decision-arrow[data-dir="right"] svg { transform: rotate(180deg); }
-.decision-arrow[data-dir="down"] svg { transform: rotate(-90deg); }
-.decision-arrow[data-focus="target"] {
-  background: #e3efe3;
-  border-color: #55856d;
-  color: var(--green);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .decision-arrow[data-focus="target"] { transform: scale(1.06); }
-}
-.decision-arrow[data-focus="noise"] { opacity: 0.24; }
 .decision-reveal {
   margin-top: 14px; padding-top: 14px; min-height: 76px;
   border-top: 1px solid #dfe6da;
@@ -209,23 +92,16 @@ input[type=range]:disabled { opacity: .55; }
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
 }
 .decision-visual-cue {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 4px 9px; border-radius: 999px;
-  background: #edf2e8; border: 1px solid #d8e1d3;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--glyph-color);
 }
-.decision-cue-glyph {
-  display: inline-block; width: 14px; height: 14px;
-  background: var(--glyph-color, #4f675b);
-}
-.decision-cue-glyph[data-shape="0"] { border-radius: 50%; }
-.decision-cue-glyph[data-shape="2"] { clip-path: polygon(50% 0, 100% 94%, 0 94%); }
-.decision-cue-op { font-size: 13px; font-weight: 700; color: var(--muted); line-height: 1; }
 .decision-answer {
   font-family: "Songti SC", "Noto Serif CJK SC", SimSun, serif;
   font-size: clamp(24px, 2.7vw, 32px); font-weight: 750; line-height: 1.25;
-  color: var(--answer-color, var(--green));
+  color: var(--ink);
 }
-.decision-answer[data-tone="contrast"] { color: #a84812; }
 .decision-answer[data-tone="placeholder"] {
   font-family: inherit; font-size: clamp(16px, 1.6vw, 19px);
   font-weight: 550; color: #7a8b81;
@@ -247,7 +123,7 @@ input[type=range]:disabled { opacity: .55; }
 .decision-presets { width: auto; }
 .decision-presets button { min-height: 40px; padding: 6px 12px; font-size: 13px; }
 .decision-controls label { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
-.decision-controls select, .decision-controls input {
+.decision-controls input {
   min-height: 40px; padding: 4px 9px; border: 1px solid var(--line);
   border-radius: 10px; background: #fcfcf7; color: var(--ink); font: inherit;
 }
@@ -259,33 +135,19 @@ body.decision-focus .decision-workspace {
   max-width: none; margin: 0;
   padding: max(18px, env(safe-area-inset-top)) clamp(16px, 5vw, 48px) max(18px, env(safe-area-inset-bottom));
   background: var(--bg);
-  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  display: flex; flex-direction: column; justify-content: safe center; align-items: center;
+  overflow-y: auto;
 }
 body.decision-focus .decision-stage,
 body.decision-focus .decision-controls,
 body.decision-focus #decision-note { width: min(100%, 760px); }
 body.decision-focus .decision-visual { height: clamp(168px, 32vh, 260px); }
-.practice-tip { background: #e6ecdf; }
-@media (max-width: 820px) {
-  .workspace { grid-template-columns: minmax(0, 1fr); }
-  .intro { margin: 15px 0; padding: 15px 0; }
-  .site-header { grid-template-columns: auto 1fr; row-gap: 12px; }
-  .site-header .utility-nav { justify-self: end; grid-column: 2; grid-row: 1; }
-  .site-header .mode-nav { gap: 2px; grid-column: 1 / -1; grid-row: 2; justify-self: stretch; }
-  .mode-nav a { flex: 1; }
-  #reading-panel .intro::before { background-image: linear-gradient(90deg, #eaece1 10%, #eaece1ed 55%, #eaece144), url('./dawn-lake.webp'); }
-}
 @media (max-width: 480px) {
+  .app-shell { padding: 12px 14px 28px; }
+  .brand span { font-size: 20px; }
   .decision-shortcut-hint { display: none; }
   .decision-reveal { min-height: 70px; margin-top: 12px; padding-top: 12px; }
-  .reminder-controls label:first-of-type { margin-left: 0; }
-  .app-shell { padding: 12px 14px 28px; }
-  .mode-nav a { padding-inline: 6px; }
-  .brand span { font-size: 20px; }
-  .intro h1 { font-size: 29px; }
-  #reading-panel .intro { padding: 20px 14px; }
-  .settings { padding: 17px 14px; }
-  .settings h2 { font-size: 19px; }
-  .stage-frame { padding: 10px; }
-  .transport .primary-button, .transport .secondary-button { padding: 10px 14px; }
+  .decision-controls, .decision-actions, .decision-fields { width: 100%; }
+  .decision-fields { gap: 8px; }
+  .decision-controls input { width: 3.7em; min-height: 44px; }
 }
